@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Ops III | Zombies settings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141618;color:#e9eaec;font:22px/1.4 Roboto,Arial,sans-serif}main{max-width:1040px;margin:5vh auto;padding:0 28px}h1{font-size:40px;margin:0}header{border-bottom:2px solid #e18947;padding-bottom:18px}header p{margin:5px 0 0;color:#bfc1c4}details{background:#232629;margin:12px 0}summary,button,select{font:inherit;color:inherit}summary{cursor:pointer;padding:14px 20px;font-weight:bold}button,select{background:#34383c;border:1px solid #6f7479;border-radius:4px;padding:8px 14px}button{cursor:pointer}summary:focus,button:focus,select:focus{outline:3px solid #ffab69;outline-offset:1px}.row{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #424548;padding:10px 20px}.row button{min-width:5em}.row button[aria-pressed=true]{background:#683b1b}#status{min-height:1.4em;color:#ffbd89}a{color:#ffbd89}
+</style>
+<main>
+<header><h1>Black Ops III</h1><p>Zombies settings · Changes apply at the next game launch.</p></header>
+<p id="status" role="status">Reading Patch Manager…</p><section id="groups"></section>
+<footer><button id="refresh">Refresh settings</button> <a href="http://127.0.0.1:23900/xml_orbis/CUSA02290.xml">Open Patch Manager</a></footer>
+</main>
+<script>
+'use strict';
+const groups = document.getElementById('groups');
+const statusLine = document.getElementById('status');
+const refresh = document.getElementById('refresh');
+let busy = false;
+function elem(tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+async function request(path, options) {
+  const response = await fetch(path, options);
+  if (!response.ok) throw Error('Patch Manager could not complete the request.');
+  return response;
+}
+async function readGroups() {
+  const source = await (await request('/state')).text();
+  const doc = new DOMParser().parseFromString(source, 'text/html');
+  const result = [];
+  let group;
+  for (const node of doc.querySelectorAll('.section-header,.patch-card')) {
+    if (node.classList.contains('section-header')) {
+      group = {title:node.textContent.split('|')[0].trim(), items:[]};
+      result.push(group);
+      continue;
+    }
+    const link = node.querySelector('a[href*="/toggle?hash="]');
+    const label = node.querySelector('label b,.nojs-toggle b');
+    if (!group || !link || !label) throw Error('Unrecognized Patch Manager layout.');
+    const params = new URL(link.getAttribute('href'), location.origin).searchParams;
+    const hash = params.get('hash'), value = params.get('v');
+    if (!/^[0-9a-f]{8}$/.test(hash) || !['0','1'].includes(value)) throw Error('Unrecognized toggle.');
+    group.items.push({name:label.textContent.trim(),hash,on:value==='0'});
+  }
+  if (!result.length || result.some(g => !g.items.length)) throw Error('Install the grouped CUSA02290.xml in Patch Manager.');
+  return result;
+}
+function setBusy(locked) {
+  busy = locked;
+  refresh.disabled = locked;
+  for (const el of groups.querySelectorAll('button,select')) el.disabled = locked;
+}
+function itemRow(parent, label, control) {
+  const row = elem('div');
+  row.className = 'row';
+  control.setAttribute('aria-label',label);
+  row.append(elem('span',label),control);
+  parent.append(row);
+}
+function draw(data) {
+  const active = document.activeElement.id;
+  const opened = Array.from(groups.querySelectorAll('details[open]'),d => d.id);
+  const initial = !groups.firstChild;
+  groups.textContent = '';
+  data.forEach((group,index) => {
+    const panel = elem('details');
+    panel.id = 'section-'+index;
+    panel.open = opened.includes(panel.id) || (initial && index===0);
+    const summary = elem('summary',group.title.startsWith('Call of Duty')?'General':group.title);
+    summary.id = 'heading-'+index;
+    panel.append(summary);
+    if (/choose one/i.test(group.title)) {
+      const select = elem('select');
+      select.id = 'choice-'+index;
+      select.add(new Option('Stock',''));
+      group.items.forEach(item => select.add(new Option(item.name,item.hash)));
+      const enabled = group.items.filter(item => item.on);
+      if (enabled.length>1) {
+        const conflict = new Option('Multiple enabled — choose one','conflict');
+        conflict.disabled=true; select.add(conflict); select.value='conflict';
+      } else select.value = enabled.length ? enabled[0].hash : '';
+      select.onchange = () => save(group,select.value,true);
+      itemRow(panel,'Preset',select);
+    } else group.items.forEach(item => {
+      const button = elem('button',item.on?'On':'Off');
+      button.id='patch-'+item.hash;
+      button.setAttribute('aria-pressed',String(item.on));
+      button.onclick=()=>save(group,item.hash,false);
+      itemRow(panel,item.name,button);
+    });
+    groups.append(panel);
+  });
+  const focus = document.getElementById(active) || groups.querySelector('summary');
+  if (focus) focus.focus();
+}
+async function reload(message) {
+  try { draw(await readGroups()); statusLine.textContent = message || ''; }
+  catch (e) { groups.textContent=''; statusLine.textContent=e.message+' Check that Patch Manager is running, then refresh.'; }
+}
+async function save(group,hash,exclusive) {
+  if (busy) return;
+  const focusId = document.activeElement.id;
+  setBusy(true);
+  try {
+    const changes = exclusive ? group.items.filter(i=>i.on && i.hash!==hash).map(i=>[i.hash,0]) : [];
+    const chosen = group.items.find(i=>i.hash===hash);
+    if (exclusive) {
+      if (chosen && !chosen.on) changes.push([hash,1]);
+    } else changes.push([hash,Number(!chosen.on)]);
+    for (const [id,v] of changes) await request('/set/'+id+'/'+v,{method:'POST',headers:{'X-BO3-Menu':'1'}});
+    const data = await readGroups();
+    const actual = data.find(g=>g.title===group.title);
+    const matches = actual && (exclusive
+      ? actual.items.every(i=>i.on===(i.hash===hash))
+      : actual.items.some(i=>i.hash===hash && i.on!==chosen.on));
+    draw(data);
+    statusLine.textContent = matches ? 'Saved for next launch.' : 'Setting changed during save. Check the current selections.';
+  } catch(e) { await reload('Could not finish saving. Check the current selections.'); }
+  setBusy(false);
+  const focused = document.getElementById(focusId);
+  if (focused) focused.focus();
+}
+refresh.onclick=async()=>{ if (!busy) {setBusy(true);await reload();setBusy(false);} };
+document.addEventListener('keydown',e=>{
+  if (busy || !['ArrowUp','ArrowDown'].includes(e.key) || e.target.tagName==='SELECT') return;
+  const controls=Array.from(document.querySelectorAll('summary,button,select,a')).filter(el=>el.offsetHeight>0 && !el.disabled);
+  const i=controls.indexOf(document.activeElement);
+  const next=controls[i+(e.key==='ArrowUp'?-1:1)];
+  if (next) {e.preventDefault();next.focus();}
+});
+reload();
+</script>
+</html>

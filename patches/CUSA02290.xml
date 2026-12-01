@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <TitleID><ID>CUSA02290</ID></TitleID>
+  <Metadata Title="Call of Duty: Black Ops III" Name="Disable engine frame limiter (experimental)"
+            Note="Uses the engine's cap-disabled timing path. Enable 120 Hz VideoOut separately for high-refresh output. In-map FPS unverified."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="7e 24 48 89 9c 24 18 01 00 00 84 c0 74 20 b8 e8 03 00 00" Value="eb"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Call of Duty: Black Ops III" Name="Skip startup logos"
+            Note="Skips the BO3 startup logo movie on a fresh launch."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="74 23 c5 fa 10 05 f8 1c 3c 00 48 8d 3d bc 68 42 00 31 f6 31 d2 e8" Value="eb"/>
+      <Line Type="mask" Address="74 23 c5 fa 10 05 34 f8 3a 00 48 8d 3d d0 43 41 00 31 f6 31 d2 e8" Value="eb"/>
+    </PatchList>
+  </Metadata>
+
+  <!-- The lens reads the active local client's mapname from its viewport state.
+       Only zm_ maps enter the hip-fire/ADS blend. Frontend and lobby names
+       take the stock lens path, as do explicit camera overrides. -->
+  <Metadata Title="Zombies FOV (choose one)" Name="90 FOV - Zombies maps"
+            Note="Sets 90 degrees horizontal at hip fire on Zombies maps. Select one preset, then relaunch BO3."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.3" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="c4 e2 79 35 c9 c5 f1 73 f1 20 c5 e1 72 e1 1f c5 f9 70 c9 f5 c4 e3 71 0e cb cc c4 c1 7a 10 5c 06 10 c5 f9 70 c9 e8 c5 f1 72 f1 1f c4 e3 79 4a d2 10 c5 fa 16 ca c5 f2 5a c1 74 40 c5 fa 11 9d d8 fe ff ff c5 f2 58 1d 18 99 cc 00 c5 ea c2 c9 02 48 8b 1d 6c c2 01 01 c4 e3 69 4a cb 10 c5 f2 5a c9 c5 f3 5c c8 c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d e6 2f cd 00 c5 fb 59 c1 eb 47 c5 f8 2e 0d 10 99 cc 00 73 0a c5 fb 10 0d d6 2f cd 00 eb 0c c5 f2 58 0d cc 98 cc 00 c5 f2 5a c9 c5 f3 5c c8 48 8b 1d 1d c2 01 01 c5 fa 11 9d d8 fe ff ff c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d 9d 2f cd 00 c5 fb 59 c1 c5 fb 10 0d a1 2f cd 00 c5 f3 5e c0 c5 fb 5a c0" Value="c4c17a10640610c4e3794ad210c5fa16cac5f25ac1c5fa11a5d8feffff488b1d9fc201017415c5f2581d3599cc00c5eac2c902c4e3694acb10eb1cc5f82e0d5099cc00730ac5fb100d1630cd00eb0cc5f2580d0c99cc00c5f25ac9c5f35cc8c5fb5ec9c5fb58c0c5f3580dec2fcd00c5fb59c1c5fb100df02fcd00c5f35ec0c5fb5ac083bdd4feffff007946498d8c06980100008b01c1e0083d007a6d5f753281790366726f6e74298179036c6f62627420b80000803fc5f96ed0c5ea5ed4c5fa5cc2c4c17a5987ccab1100c5fa58c29090"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Zombies FOV (choose one)" Name="100 FOV - Zombies maps"
+            Note="Sets 100 degrees horizontal at hip fire on Zombies maps. Select one preset, then relaunch BO3."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.3" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="c4 e2 79 35 c9 c5 f1 73 f1 20 c5 e1 72 e1 1f c5 f9 70 c9 f5 c4 e3 71 0e cb cc c4 c1 7a 10 5c 06 10 c5 f9 70 c9 e8 c5 f1 72 f1 1f c4 e3 79 4a d2 10 c5 fa 16 ca c5 f2 5a c1 74 40 c5 fa 11 9d d8 fe ff ff c5 f2 58 1d 18 99 cc 00 c5 ea c2 c9 02 48 8b 1d 6c c2 01 01 c4 e3 69 4a cb 10 c5 f2 5a c9 c5 f3 5c c8 c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d e6 2f cd 00 c5 fb 59 c1 eb 47 c5 f8 2e 0d 10 99 cc 00 73 0a c5 fb 10 0d d6 2f cd 00 eb 0c c5 f2 58 0d cc 98 cc 00 c5 f2 5a c9 c5 f3 5c c8 48 8b 1d 1d c2 01 01 c5 fa 11 9d d8 fe ff ff c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d 9d 2f cd 00 c5 fb 59 c1 c5 fb 10 0d a1 2f cd 00 c5 f3 5e c0 c5 fb 5a c0" Value="c4c17a10640610c4e3794ad210c5fa16cac5f25ac1c5fa11a5d8feffff488b1d9fc201017415c5f2581d3599cc00c5eac2c902c4e3694acb10eb1cc5f82e0d5099cc00730ac5fb100d1630cd00eb0cc5f2580d0c99cc00c5f25ac9c5f35cc8c5fb5ec9c5fb58c0c5f3580dec2fcd00c5fb59c1c5fb100df02fcd00c5f35ec0c5fb5ac083bdd4feffff007946498d8c06980100008b01c1e0083d007a6d5f753281790366726f6e74298179036c6f62627420b8628b983fc5f96ed0c5ea5ed4c5fa5cc2c4c17a5987ccab1100c5fa58c29090"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Zombies FOV (choose one)" Name="110 FOV - Zombies maps"
+            Note="Sets 110 degrees horizontal at hip fire on Zombies maps. Select one preset, then relaunch BO3."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.3" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="c4 e2 79 35 c9 c5 f1 73 f1 20 c5 e1 72 e1 1f c5 f9 70 c9 f5 c4 e3 71 0e cb cc c4 c1 7a 10 5c 06 10 c5 f9 70 c9 e8 c5 f1 72 f1 1f c4 e3 79 4a d2 10 c5 fa 16 ca c5 f2 5a c1 74 40 c5 fa 11 9d d8 fe ff ff c5 f2 58 1d 18 99 cc 00 c5 ea c2 c9 02 48 8b 1d 6c c2 01 01 c4 e3 69 4a cb 10 c5 f2 5a c9 c5 f3 5c c8 c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d e6 2f cd 00 c5 fb 59 c1 eb 47 c5 f8 2e 0d 10 99 cc 00 73 0a c5 fb 10 0d d6 2f cd 00 eb 0c c5 f2 58 0d cc 98 cc 00 c5 f2 5a c9 c5 f3 5c c8 48 8b 1d 1d c2 01 01 c5 fa 11 9d d8 fe ff ff c5 fb 5e c9 c5 fb 58 c0 c5 f3 58 0d 9d 2f cd 00 c5 fb 59 c1 c5 fb 10 0d a1 2f cd 00 c5 f3 5e c0 c5 fb 5a c0" Value="c4c17a10640610c4e3794ad210c5fa16cac5f25ac1c5fa11a5d8feffff488b1d9fc201017415c5f2581d3599cc00c5eac2c902c4e3694acb10eb1cc5f82e0d5099cc00730ac5fb100d1630cd00eb0cc5f2580d0c99cc00c5f25ac9c5f35cc8c5fb5ec9c5fb58c0c5f3580dec2fcd00c5fb59c1c5fb100df02fcd00c5f35ec0c5fb5ac083bdd4feffff007946498d8c06980100008b01c1e0083d007a6d5f753281790366726f6e74298179036c6f62627420b88ecdb63fc5f96ed0c5ea5ed4c5fa5cc2c4c17a5987ccab1100c5fa58c29090"/>
+    </PatchList>
+  </Metadata>
+
+  <Metadata Title="Anti-aliasing (choose one)" Name="FXAA" Note="Single-frame anti-aliasing with softer edges. Enable only one AA preset, then relaunch BO3." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="05 00 00 00 4c 8d 0d f7 92 a9 00 bf 88 27 44 99 ba 07 00 00" Value="01"/>
+      <Line Type="mask" Address="be 03 00 00 00 31 d2 e8 8b d0 3e 00 eb 07 31 f6 e8 92 de 3e 00 8b 83" Value="be01000000"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Anti-aliasing (choose one)" Name="SMAA 1x - sharper anti-aliasing" Note="Selects the non-filmic SMAA 1x preset for normal rendering and the automatic filmic override. Enable only one AA preset, then relaunch BO3." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="05 00 00 00 4c 8d 0d f7 92 a9 00 bf 88 27 44 99 ba 07 00 00" Value="02"/>
+      <Line Type="mask" Address="be 03 00 00 00 31 d2 e8 8b d0 3e 00 eb 07 31 f6 e8 92 de 3e 00 8b 83" Value="be02000000"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Anti-aliasing (choose one)" Name="Filmic SMAA 1x" Note="Single-frame SMAA with the filmic filter. Enable only one AA preset, then relaunch BO3." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="05 00 00 00 4c 8d 0d f7 92 a9 00 bf 88 27 44 99 ba 07 00 00" Value="03"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Anti-aliasing (choose one)" Name="SMAA T2x" Note="Temporal anti-aliasing for fine edges in motion. Enable only one AA preset, then relaunch BO3." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="05 00 00 00 4c 8d 0d f7 92 a9 00 bf 88 27 44 99 ba 07 00 00" Value="04"/>
+      <Line Type="mask" Address="be 03 00 00 00 31 d2 e8 8b d0 3e 00 eb 07 31 f6 e8 92 de 3e 00 8b 83" Value="be04000000"/>
+    </PatchList>
+  </Metadata>
+
+  <Metadata Title="Image clarity" Name="16x anisotropic texture filtering" Note="Raises anisotropic material samplers to 16x for sharper textures viewed at an angle." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="be 00 00 00 00 83 e2 03 41 89 d0 83 e7 07 c1 e2 16 41 c1 e0 14 c1 e7 09 44 09 c2 f6 c7" Value="85ff0f457e1831f683e2034189d0"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Image clarity" Name="Disable motion blur"
+            Note="Disables the renderer's motion-blur pass across game modes. Relaunch BO3 after changing this option."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="80 e3 01 c5 fc 57 c0 41 c6 84 24 30 1d 00 00 01 41 88 9c 24 31 1d 00 00" Value="80e300"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Image clarity" Name="Disable chromatic aberration"
+            Note="Disables the aberration effect and uses the standard bloom and color-grading pass for both color-fringing lens variants. This can also reduce lens warping. Relaunch BO3 after changing this option."
+            Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33"
+            AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="77 0f 48 98 48 8d 0d 1e e5 a8 00 48 8b 04 c1 eb 07 48 8d 05 71 d4 88 06 48 8b 38" Value="75"/>
+      <Line Type="mask" Address="48 8b 3d 41 db 63 06 e9 e4 55 47 00 90 90 90 90 b0 01 c3" Value="31c0c3"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Image clarity" Name="Disable weapon aim depth of field" Note="Uses the stock no-aim-blur paths for weapon sights and scopes. Menu and cinematic depth-of-field controls are separate." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="76 04 31 c0 eb 2b 48 8b 3d 80 e6 65 06 e8 6b 5f 49 00 84 c0 0f 84 45 05" Value="eb"/>
+      <Line Type="mask" Address="0f 86 eb 00 00 00 c5 fa 10 85 7c ff ff ff c5 f8 2e 05 88 f1 77 00 76 0f" Value="90e9"/>
+      <Line Type="mask" Address="0f 86 02 0b 00 00 41 0f b7 85 ee 0d 0b 00 45 0f b7 a5 2c 0e 0b 00 89 84" Value="90e9"/>
+    </PatchList>
+  </Metadata>
+
+  <Metadata Title="Lighting and shadows" Name="Reduced bloom - 50% color mix" Note="Scales the bloom RGB mix by half. Map exposure and the color-grading LUT keep their original settings." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="8b 88 84 18 00 00 89 0d 2b 83 31 06 8b 88 88 18 00 00 89 0d 23 83 31 06 8b 88 8c 18 00 00 89 0d 1b 83 31 06 8b 80 90 18 00 00 89 05 13 83 31 06" Value="c4627d18251a8a7700c51c59a864180000c57c112dfe823106c51859a884180000c578112d0e83310690909090909090"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Lighting and shadows" Name="Lower volumetric lighting - half samples" Note="Halves the two ray-march sample counts, rounding up. Light shafts remain visible. Fine banding is possible." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="49 8b b6 e0 26 0b 00 31 c9 ba 00 00 00 00 48 85 f6 74 11 48 8b 4e 28 0f b7 d1 48 c1 e9 10 81 e1 00 00 ff ff c5 fa 10 05 36 f8 78 00 41 c1 e4 10 0f b7 c0 09 d1 44 09 e0" Value="498bb6e0260b0031c931d24885f6740d0fb756280fb74e2cc1e11009d141ffc441d1ecffc0d1e841c1e4104409e0c5fa10052cf878009090"/>
+    </PatchList>
+  </Metadata>
+  <Metadata Title="Lighting and shadows" Name="Lower shadows - two shadow-casting actors" Note="Caps the map actor shadow count at two. Maps with a lower count keep their own setting." Author="BO3 PS5 Zombies Patch" PatchVer="0.1" AppVer="01.33" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask" Address="83 f9 11 be 10 00 00 00 0f 4c f1 31 db 85 f6 0f 48 f3 31 d2 e8 9f cb 96 00" Value="83f903be02"/>
+    </PatchList>
+  </Metadata>
+</Patch>
