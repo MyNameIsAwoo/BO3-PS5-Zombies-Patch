@@ -4,11 +4,27 @@ This patch targets **120 FPS in offline Zombies** on PS5. To see up to 120 frame
 
 The patch XML and optional settings menu support the US PS4 release of Black Ops III (`CUSA02290`, update `01.33`) running on PS5.
 
-## Install the settings
+## Choose how to run the patches
 
-1. Copy [CUSA02290.xml](patches/CUSA02290.xml) to `/data/user/patches/xml_orbis/CUSA02290.xml` on the console.
-2. Run [ps-patch-system](https://github.com/illusionyy/ps-patch-system) and open Black Ops III in Patch Manager.
-3. For the 120 FPS target, enable **120 Hz VideoOut** in Patch Manager and **Disable engine frame limiter (experimental)** in the BO3 settings. Fully close and relaunch BO3 to apply your selections.
+Both routes use the same [CUSA02290.xml](patches/CUSA02290.xml). Choose one tool to apply the BO3 patches. The optional `bo3-zombies-menu.elf` adds a browser menu to the Patch Manager route. OnionHEN users can manage the XML directly in Toolbox.
+
+### Patch Manager
+
+1. Fully close BO3 and copy the XML to `/data/user/patches/xml_orbis/CUSA02290.xml` on the console.
+2. Start [ps-patch-system](https://github.com/illusionyy/ps-patch-system). Open Black Ops III in Patch Manager and select the patches you want.
+3. For the 120 FPS target, enable **120 Hz VideoOut** in Patch Manager and **Disable engine frame limiter (experimental)** under BO3. Launch the game.
+
+### OnionHEN Toolbox
+
+1. Fully close BO3 and copy the XML to `/data/OnionHEN/patches/xml/CUSA02290.xml`. Leave Patch Manager and the BO3 menu ELF unloaded for this route.
+2. Open **Toolbox → Game → Game Patches (XML)**, choose Black Ops III and select your patches.
+3. For the 120 FPS target, enable **Disable engine frame limiter (experimental)** for BO3 and turn on OnionHEN’s global **Forced 120Hz output** setting. Launch the game.
+
+The OnionHEN route requires a build with XML patch support and, for 120 Hz, the forced-output option. The standalone route still needs a BO3 console test. [OnionHEN documentation](https://github.com/aydencharles/onionHEN/blob/main/README.md#game-patches-xml)
+
+On either route, check the monitor’s signal information for **120 Hz** and an FPS overlay **inside a Zombies map** for the game’s frame rate.
+
+## Available settings
 
 | Group | Controls |
 | --- | --- |
@@ -18,9 +34,9 @@ The patch XML and optional settings menu support the US PS4 release of Black Ops
 | Image clarity | 16x anisotropic filtering, disable motion blur, chromatic aberration or weapon aim depth of field |
 | Lighting and shadows | Reduce bloom, volumetric lighting samples or the number of shadow-casting actors |
 
-During testing, OnionHEN reported about 120 FPS in a Zombies map with the frame limiter disabled. Console testing also confirmed the startup logo skip and the FOV fix for main-menu framing.
+During the Patch Manager test, the OnionHEN FPS overlay reported about 120 FPS in a Zombies map with the frame limiter disabled. Console testing also confirmed the startup logo skip and the FOV fix for main-menu framing.
 
-## Open the menu while playing
+## Optional browser menu for Patch Manager
 
 1. Start Patch Manager and load `bo3-zombies-menu.elf` with your existing payload manager.
 2. In BO3, pause local Zombies, hold **L1 + R1**, then **click the touchpad**. The menu opens in the PS5 system browser. If BO3 is already running when you start the ELF, it requests the menu immediately. Running the ELF again also requests the existing menu.
