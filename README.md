@@ -1,12 +1,14 @@
-# Black Ops III Zombies settings for PS5
+# Black Ops III Zombies on PS5 — 120 FPS target
 
-A Patch Manager XML and a controller-accessible settings menu for the US PS4 release of Black Ops III, title `CUSA02290`, update `01.33`, running on PS5. The patches target offline play.
+This patch targets **120 FPS in offline Zombies** on PS5. To see up to 120 frames per second, use a monitor or TV that supports **120 Hz from the PS5 over HDMI**. Frame rate varies by map and graphics settings.
+
+The patch XML and optional settings menu support the US PS4 release of Black Ops III (`CUSA02290`, update `01.33`) running on PS5.
 
 ## Install the settings
 
 1. Copy [CUSA02290.xml](patches/CUSA02290.xml) to `/data/user/patches/xml_orbis/CUSA02290.xml` on the console.
 2. Run [ps-patch-system](https://github.com/illusionyy/ps-patch-system) and open Black Ops III in Patch Manager.
-3. Choose your settings, then fully close and relaunch BO3. For high frame rates, enable 120 Hz VideoOut in Patch Manager and the engine frame limiter toggle for BO3.
+3. For the 120 FPS target, enable **120 Hz VideoOut** in Patch Manager and **Disable engine frame limiter (experimental)** in the BO3 settings. Fully close and relaunch BO3 to apply your selections.
 
 | Group | Controls |
 | --- | --- |
@@ -16,7 +18,7 @@ A Patch Manager XML and a controller-accessible settings menu for the US PS4 rel
 | Image clarity | 16x anisotropic filtering, disable motion blur, chromatic aberration or weapon aim depth of field |
 | Lighting and shadows | Reduce bloom, volumetric lighting samples or the number of shadow-casting actors |
 
-OnionHEN showed about 120 FPS in a Zombies map during the user's frame limiter test. The user also confirmed the startup logo skip and the FOV fix for main-menu framing. Individual maps and graphics presets can affect performance.
+During testing, OnionHEN reported about 120 FPS in a Zombies map with the frame limiter disabled. Console testing also confirmed the startup logo skip and the FOV fix for main-menu framing.
 
 ## Open the menu while playing
 
